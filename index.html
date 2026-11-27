@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sport Tibbiyoti va Reabilitatsiyasi Portali</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#047857',
+              darkgreen: '#064e3b',
+              navy: '#1e3a8a',
+              blue: '#2563eb',
+              amber: '#d97706',
+              rose: '#e11d48'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Akril shisha (glassmorphism) stendlari effekti */
+    .acrylic-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      position: relative;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 20px 25px -5px rgba(15, 23, 42, 0.04);
+      border-radius: 1.25rem;
+    }
+
+    /* Akril stendlarning 4 burchagidagi xrom/metall mahkamlagichlar */
+    .bolt {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25), inset 0 1px 1px rgba(255,255,255,0.8);
+      border: 1px solid #94a3b8;
+      z-index: 10;
+    }
+    .bolt-tl { top: 12px; left: 12px; }
+    .bolt-tr { top: 12px; right: 12px; }
+    .bolt-bl { bottom: 12px; left: 12px; }
+    .bolt-br { bottom: 12px; right: 12px; }
+
+    /* Mayin silliq skroll */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+<!-- ================= NAVIGATSIYA ================= -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-2xl shadow-md">
+<i class="fa-solid fa-staff-snake"></i>
+</div>
+<div>
+<span class="text-lg font-black tracking-tight text-slate-900 uppercase block leading-tight">Sport Tibbiyoti va Reabilitatsiyasi</span>
+<span class="text-xs font-semibold text-emerald-600 tracking-wider uppercase">Respublika Ilmiy-Amaliy Markazi</span>
+</div>
+</div>
+<nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+<a class="hover:text-emerald-600 transition" href="#sport-massaji">Sport Massaji</a>
+<a class="hover:text-blue-600 transition" href="#djt">DJT</a>
+<a class="hover:text-emerald-600 transition" href="#vazifalar">Asosiy Vazifalar</a>
+<a class="hover:text-emerald-600 transition" href="#massaj-turlari">Massaj Turlari</a>
+<a class="hover:text-amber-600 transition" href="#bosqichlar">Bosqichlar</a>
+</nav>
+<div>
+<a class="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm transition transform active:scale-95" href="#aloqa">
+<i class="fa-regular fa-calendar-check"></i>
+<span>Qabulga yozilish</span>
+</a>
+</div>
+</div>
+</header>
+<!-- ASOSIY KONTENT -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+<!-- 1-BO'LIM: SPORT SOHASIDA MASSAJNING FOYDASI -->
+<section class="acrylic-card p-6 md:p-8 border-emerald-200" id="sport-massaji">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<!-- Yashil banner -->
+<div class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-800 text-white rounded-2xl p-6 md:p-8 text-center shadow-lg relative overflow-hidden">
+<h2 class="text-2xl md:text-3xl font-extrabold tracking-wide uppercase mb-3 drop-shadow">
+          Sport Sohasida Massajning Foydasi
+        </h2>
+<p class="max-w-4xl mx-auto text-emerald-100 text-sm md:text-base leading-relaxed font-normal mb-6">
+          Sport massaji — bu oddiy dam olish massaji emas, balki sportchilar uchun maxsus ishlab chiqilgan tiklanish va tayyorgarlik usulidir. U mashg‘ulotdan oldin, mashg‘ulotdan keyin va reabilitatsiya davrida qo‘llaniladi.
+        </p>
+<!-- Teglar / Yo'nalishlar -->
+<div class="flex flex-wrap justify-center items-center gap-3 font-bold text-xs md:text-sm">
+<span class="bg-white text-emerald-900 px-4 py-2 rounded-lg shadow-sm uppercase tracking-wider">
+            Sport massaji:
+          </span>
+<span class="bg-emerald-900/80 border border-emerald-500/50 text-white px-4 py-2 rounded-lg tracking-wide uppercase">
+            Tiklanishni tezlashtiradi
+          </span>
+<span class="bg-emerald-900/80 border border-emerald-500/50 text-white px-4 py-2 rounded-lg tracking-wide uppercase">
+            Jarohat xavfini kamaytiradi
+          </span>
+<span class="bg-emerald-900/80 border border-emerald-500/50 text-white px-4 py-2 rounded-lg tracking-wide uppercase">
+            Sport natijasini oshiradi
+          </span>
+<span class="bg-emerald-900/80 border border-emerald-500/50 text-white px-4 py-2 rounded-lg tracking-wide uppercase">
+            Psixologik holatni yaxshilaydi
+          </span>
+</div>
+</div>
+<!-- Rasmlar galereyasi -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+<div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+<img alt="Sport massaji jarayoni" class="w-full h-64 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="p-3 text-center text-xs text-slate-500 font-medium bg-slate-50 border-t border-slate-100">
+            Reabilitatsiya va sport mashg'ulotlaridan keyingi maxsus massaj
+          </div>
+</div>
+<div class="rounded-xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+<img alt="Davolash jismoniy tarbiyasi" class="w-full h-64 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="p-3 text-center text-xs text-slate-500 font-medium bg-slate-50 border-t border-slate-100">
+            Davolash jismoniy tarbiyasi va professional sport terapiyasi
+          </div>
+</div>
+</div>
+</section>
+<!-- 2-BO'LIM: SPORTDA DAVOLASH JISMONIY TARBIYASI (DJT) -->
+<section class="acrylic-card p-6 md:p-8 border-blue-200" id="djt">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<!-- Ko'k sarlavha blok -->
+<div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-800 text-white rounded-2xl p-6 md:p-8 text-center shadow-lg relative mb-8">
+<h2 class="text-2xl md:text-3xl font-extrabold tracking-wide uppercase mb-3">
+          Sportda Davolash Jismoniy Tarbiyasi (DJT)
+        </h2>
+<p class="max-w-4xl mx-auto text-blue-100 text-sm md:text-base leading-relaxed font-normal mb-6">
+          Sportda davolash jismoniy tarbiyasi (DJT) jarohatdan keyin tiklanish, sportchining umumiy funksional holatini yaxshilashda katta ahamiyatga ega.
+        </p>
+<div class="flex flex-wrap justify-center items-center gap-3 font-bold text-xs md:text-sm">
+<span class="bg-white text-blue-900 px-4 py-2 rounded-lg shadow-sm uppercase tracking-wider">
+            Sportda davolash jismoniy tarbiyasi:
+          </span>
+<span class="bg-blue-950/80 border border-blue-400/40 text-blue-200 px-4 py-2 rounded-lg uppercase">
+            Tiklanish vositasi
+          </span>
+<span class="bg-blue-950/80 border border-blue-400/40 text-blue-200 px-4 py-2 rounded-lg uppercase">
+            Profilaktika usuli
+          </span>
+<span class="bg-blue-950/80 border border-blue-400/40 text-blue-200 px-4 py-2 rounded-lg uppercase">
+            Yuqori sport natijalarining asosi
+          </span>
+</div>
+</div>
+<!-- 4 ta ustun: DJT yo'nalishlari -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- 1 -->
+<div class="bg-white rounded-xl p-5 border border-blue-100 shadow-sm flex flex-col justify-between hover:border-blue-300 transition">
+<div>
+<div class="bg-blue-600 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Jarohatdan keyin tiklanish
+            </div>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700">
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Mushak, pay va bo‘g‘imlarni tiklaydi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Qon aylanishini yaxshilaydi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Og‘riqni kamaytiradi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Qayta jarohat olish xavfini pasaytiradi.</span>
+</li>
+</ul>
+</div>
+<span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-4 pt-2 border-t border-slate-100">
+            Tibbiy reabilitatsiya
+          </span>
+</div>
+<!-- 2 -->
+<div class="bg-white rounded-xl p-5 border border-blue-100 shadow-sm flex flex-col justify-between hover:border-blue-300 transition">
+<div>
+<div class="bg-blue-600 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Funksional imkoniyatni oshirish
+            </div>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700">
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Mushak kuchini oshiradi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Chidamlilikni yaxshilaydi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Harakat amplitudasini kengaytiradi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Koordinatsiyani rivojlantiradi.</span>
+</li>
+</ul>
+</div>
+<span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-4 pt-2 border-t border-slate-100">
+            Jismoniy qobiliyat
+          </span>
+</div>
+<!-- 3 -->
+<div class="bg-white rounded-xl p-5 border border-blue-100 shadow-sm flex flex-col justify-between hover:border-blue-300 transition">
+<div>
+<div class="bg-blue-600 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Profilaktika (oldini olish)
+            </div>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700">
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Mushak disbalansini bartaraf qiladi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>To‘g‘ri harakat stereotipini shakllantiradi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Qomat buzilishlarini tuzatadi.</span>
+</li>
+</ul>
+</div>
+<span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-4 pt-2 border-t border-slate-100">
+            Profilaktik ko'rik
+          </span>
+</div>
+<!-- 4 -->
+<div class="bg-white rounded-xl p-5 border border-blue-100 shadow-sm flex flex-col justify-between hover:border-blue-300 transition">
+<div>
+<div class="bg-blue-600 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Psixologik ahamiyati
+            </div>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700">
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Sportchining o‘ziga bo‘lgan ishonchini tiklaydi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Qayta musobaqaga qaytish qo‘rquvini kamaytiradi.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="text-blue-600 font-bold">•</span>
+<span>Reabilitatsiya jarayonini tezlashtiradi.</span>
+</li>
+</ul>
+</div>
+<span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-4 pt-2 border-t border-slate-100">
+            Ruhiy tayyorgarlik
+          </span>
+</div>
+</div>
+</section>
+<!-- 3-BO'LIM: SPORT MASSAJINING YO'NALISHLARI VA XUSUSIYATLARI -->
+<section class="space-y-6">
+<div class="text-center">
+<h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 uppercase tracking-wide">
+          Sport Massajining Yo‘nalishlari va Xususiyatlari
+        </h2>
+<p class="text-slate-500 text-sm mt-1">Sportchilarning mushak tizimini tiklash va optimal holatga keltirish bo‘yicha maxsus ko‘rsatmalar</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Kartochka 1 -->
+<div class="acrylic-card p-6 border-emerald-200 flex flex-col justify-between">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div>
+<div class="bg-emerald-700 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Mushaklarni tez tiklaydi
+            </div>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700 mb-4">
+<li class="flex items-start gap-2"><span>•</span><span>Qon aylanishini yaxshilaydi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Laktat (sut kislotasi) chiqishini tezlashtiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Mushaklardagi zo‘riqishni kamaytiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Mashg‘ulotdan keyingi og‘riqni pasaytiradi.</span></li>
+</ul>
+<p class="text-xs font-semibold text-emerald-800 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 mb-6">
+              Bu ayniqsa intensiv mashg‘ulotlardan keyin juda muhim.
+            </p>
+<div class="bg-emerald-700 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Jarohatlarni oldini oladi
+            </div>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700 mb-4">
+<li class="flex items-start gap-2"><span>•</span><span>Mushak va paylarni elastik qiladi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Spazmlarni bartaraf etadi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Mikrojarohatlarni erta bosqichda aniqlashga yordam beradi.</span></li>
+</ul>
+<p class="text-xs text-slate-600 italic">
+              Natijada mushak uzilishi yoki tortishuvi xavfi kamayadi.
+            </p>
+</div>
+<div class="mt-6 rounded-lg overflow-hidden border border-slate-200">
+<img alt="Tiklovchi massaj" class="w-full h-36 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+<!-- Kartochka 2 -->
+<div class="acrylic-card p-6 border-emerald-200 flex flex-col justify-between">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div>
+<div class="bg-emerald-700 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Bolalar sportida <span class="text-[11px] block font-normal">(11 yosh atrofida)</span>
+</div>
+<p class="text-xs font-bold text-slate-800 mb-2">Bolalar uchun massaj:</p>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700 mb-4">
+<li class="flex items-start gap-2"><span>•</span><span>Juda yengil va yumshoq bo‘lishi kerak.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Suyak o‘sish zonalariga kuchli bosim bermaslik kerak.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Haftada 1–2 marta profilaktik tarzda qo‘llash yetarli.</span></li>
+</ul>
+<p class="text-xs font-medium text-emerald-800 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">
+              Ayniqsa futbol, kurash, gimnastika kabi sport turlarida foydasi katta.
+            </p>
+</div>
+<div class="mt-6 rounded-lg overflow-hidden border border-slate-200 text-center">
+<img alt="Pnevmo-kompression tiklovchi vositalar" class="w-full h-44 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<div class="py-2 text-[11px] font-semibold text-slate-600 bg-slate-50 uppercase tracking-wider">
+              Pnevmo-kompression tiklovchi vositalar
+            </div>
+</div>
+</div>
+<!-- Kartochka 3 -->
+<div class="acrylic-card p-6 border-emerald-200 flex flex-col justify-between">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div>
+<div class="bg-emerald-700 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Sport natijasini yaxshilaydi
+            </div>
+<p class="text-xs font-bold text-slate-800 mb-2">Massaj:</p>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700 mb-4">
+<li class="flex items-start gap-2"><span>•</span><span>Harakat amplitudasini oshiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Tezkorlik va chaqqonlikka ijobiy ta’sir qiladi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Mushaklarni mashg‘ulotga tayyorlaydi.</span></li>
+</ul>
+<p class="text-xs font-medium text-emerald-800 mb-6">
+              Musobaqa oldidan yengil stimulyatsion massaj juda samarali.
+            </p>
+<div class="bg-emerald-700 text-white text-center py-2 px-3 rounded-lg font-bold text-xs md:text-sm uppercase tracking-wider mb-4">
+              Psixologik foydasi
+            </div>
+<ul class="space-y-2 text-xs md:text-sm text-slate-700 mb-3">
+<li class="flex items-start gap-2"><span>•</span><span>Stressni kamaytiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Psixik bo‘shashish ta’minlaydi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Uyqu sifatini yaxshilaydi.</span></li>
+</ul>
+<p class="text-xs font-semibold text-slate-700">
+              Bu esa tiklanish jarayonini tezlashtiradi.
+            </p>
+</div>
+<div class="mt-6 rounded-lg overflow-hidden border border-slate-200">
+<img alt="Psixologik va jismoniy tiklanish" class="w-full h-36 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 4-BO'LIM: SPORT TIBBIYOTI VA REABILITATSIYASIDA MASSAJNING ASOSIY VAZIFALARI -->
+<section class="acrylic-card p-6 md:p-10 border-blue-200 max-w-4xl mx-auto" id="vazifalar">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div class="text-center mb-8">
+<h2 class="text-xl md:text-2xl font-black text-blue-900 uppercase tracking-wider">
+          Sport tibbiyoti va reabilitatsiyasida massaj juda muhim hisoblanadi.
+        </h2>
+<p class="text-sm font-bold text-slate-600 uppercase tracking-widest mt-2">
+          Uning asosiy vazifalari:
+        </p>
+</div>
+<div class="space-y-4">
+<!-- 1 -->
+<div class="flex items-center gap-4 bg-slate-50 hover:bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition">
+<div class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-base shrink-0">1</div>
+<div class="text-sm md:text-base text-slate-800">
+<strong class="text-blue-900 font-bold">Tiklanishni tezlashtirish</strong> — mushaklarda to‘plangan sut kislotasini kamaytiradi.
+          </div>
+</div>
+<!-- 2 -->
+<div class="flex items-center gap-4 bg-slate-50 hover:bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition">
+<div class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-base shrink-0">2</div>
+<div class="text-sm md:text-base text-slate-800">
+<strong class="text-blue-900 font-bold">Jarohatlarning oldini olish</strong> — mushak elastikligini oshiradi.
+          </div>
+</div>
+<!-- 3 -->
+<div class="flex items-center gap-4 bg-slate-50 hover:bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition">
+<div class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-base shrink-0">3</div>
+<div class="text-sm md:text-base text-slate-800">
+<strong class="text-blue-900 font-bold">Sport natijasini yaxshilash</strong> — mushaklarning ish qobiliyatini oshiradi.
+          </div>
+</div>
+<!-- 4 -->
+<div class="flex items-center gap-4 bg-slate-50 hover:bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition">
+<div class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-base shrink-0">4</div>
+<div class="text-sm md:text-base text-slate-800">
+<strong class="text-blue-900 font-bold">Charchoqni kamaytirish</strong> — markaziy nerv tizimini tinchlantiradi.
+          </div>
+</div>
+<!-- 5 -->
+<div class="flex items-center gap-4 bg-slate-50 hover:bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition">
+<div class="w-10 h-10 rounded-full bg-blue-700 text-white flex items-center justify-center font-bold text-base shrink-0">5</div>
+<div class="text-sm md:text-base text-slate-800">
+<strong class="text-blue-900 font-bold">Reabilitatsiya</strong> — jarohatdan keyin sportchining mashg‘ulotlarga tez qaytishini ta’minlaydi.
+          </div>
+</div>
+</div>
+</section>
+<!-- 5-BO'LIM: MASSAJ TURLARI VA AMALIY TA'SIRI (4 ta toifa) -->
+<section class="space-y-6" id="massaj-turlari">
+<div class="text-center">
+<span class="text-xs font-bold text-rose-600 tracking-widest uppercase bg-rose-50 px-3 py-1 rounded-full border border-rose-200">Klinik Tasnif</span>
+<h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 uppercase tracking-wide mt-2">
+          Massaj Turlari va Amaliy Ta’siri
+        </h2>
+<p class="text-slate-500 text-sm mt-1">Devoriy qo‘llanma asosidagi 4 asosiy sport va reabilitatsiya massaji toifalari</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- 1. SPORT MASSAJI -->
+<div class="acrylic-card p-6 md:p-8 border-rose-300 flex flex-col justify-between">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div>
+<h3 class="text-lg md:text-xl font-extrabold text-rose-700 mb-2">
+              1. Sport massaji
+            </h3>
+<p class="text-xs md:text-sm text-slate-700 mb-4 leading-relaxed">
+              – sportchilar uchun maxsus qo‘llaniladigan massaj turi bo‘lib, mushaklarning faoliyatini yaxshilash va sport natijasini oshirishga yordam beradi.
+            </p>
+<div class="space-y-4">
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-rose-900 mb-1">Ahamiyati:</h4>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1">
+<li class="flex items-start gap-2"><span>•</span><span>Mushaklarda qon aylanishini yaxshilaydi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Mashg‘ulotdan keyingi charchoqni kamaytiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Jarohatlarning oldini oladi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Mushaklarni tez tiklanishiga yordam beradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Sportchining ish qobiliyatini oshiradi.</span></li>
+</ul>
+</div>
+<div class="bg-rose-50/60 p-3.5 rounded-xl border border-rose-100">
+<h4 class="text-xs font-bold uppercase tracking-wider text-rose-900 mb-1">Qachon qo‘llaniladi:</h4>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1">
+<li class="flex items-start gap-2"><span>•</span><span><strong>Musobaqadan oldin</strong> (tayyorlov massaji).</span></li>
+<li class="flex items-start gap-2"><span>•</span><span><strong>Musobaqadan keyin</strong> (tiklovchi massaj).</span></li>
+<li class="flex items-start gap-2"><span>•</span><span><strong>Mashg‘ulotlar orasida</strong>.</span></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-6 rounded-xl overflow-hidden border border-slate-200">
+<img alt="Sport massaji amaliyoti" class="w-full h-44 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+<!-- 2. DAVOLOVCHI MASSAJ -->
+<div class="acrylic-card p-6 md:p-8 border-rose-300 flex flex-col justify-between">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div>
+<h3 class="text-lg md:text-xl font-extrabold text-rose-700 mb-2">
+              2. Davolovchi massaj
+            </h3>
+<p class="text-xs md:text-sm text-slate-700 mb-4 leading-relaxed">
+              – turli kasalliklar, jarohatlar va mushak muammolarini davolash maqsadida qilinadigan massaj.
+            </p>
+<div class="space-y-4">
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-rose-900 mb-1">Sportchilar uchun foydasi:</h4>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1">
+<li class="flex items-start gap-2"><span>•</span><span>Mushak va paylarning jarohatlaridan keyin tiklanishni tezlashtiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Og‘riqni kamaytiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Qon va limfa aylanishini yaxshilaydi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Reabilitatsiya jarayonini tezlashtiradi.</span></li>
+</ul>
+</div>
+<div class="bg-rose-50/60 p-3.5 rounded-xl border border-rose-100 text-xs md:text-sm text-slate-800">
+<span class="font-bold text-rose-900">Masalan:</span> cho‘zilish, lat yeyish, mushak spazmlari.
+              </div>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-3 rounded-xl overflow-hidden">
+<img alt="Nuqtali davolovchi massaj" class="w-full h-44 object-cover rounded-lg border border-slate-200" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+<img alt="Bankali massaj" class="w-full h-44 object-cover rounded-lg border border-slate-200" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+<!-- 3. GIGIYENIK MASSAJ -->
+<div class="acrylic-card p-6 md:p-8 border-sky-300 flex flex-col justify-between">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div>
+<h3 class="text-lg md:text-xl font-extrabold text-sky-700 mb-2">
+              3. Gigiyenik massaj
+            </h3>
+<p class="text-xs md:text-sm text-slate-700 mb-4 leading-relaxed">
+              – organizmni sog‘lomlashtirish va umumiy holatni yaxshilash uchun bajariladi.
+            </p>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-sky-900 mb-1">Sportchi uchun ahamiyati:</h4>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1">
+<li class="flex items-start gap-2"><span>•</span><span>Asab tizimini tinchlantiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Stressni kamaytiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Uyquni yaxshilaydi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Umumiy jismoniy holatni mustahkamlaydi.</span></li>
+</ul>
+</div>
+</div>
+<div class="mt-6 rounded-xl overflow-hidden border border-slate-200">
+<img alt="Gigiyenik massaj" class="w-full h-44 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+<!-- 4. SEGMENTAR-REFLEKTOR MASSAJ -->
+<div class="acrylic-card p-6 md:p-8 border-emerald-300 flex flex-col justify-between">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div>
+<h3 class="text-lg md:text-xl font-extrabold text-emerald-700 mb-2">
+              4. Segmentar-reflektor massaj
+            </h3>
+<p class="text-xs md:text-sm text-slate-700 mb-4 leading-relaxed">
+              Bu massaj turi nerv tizimi orqali ichki organlar faoliyatiga ta’sir ko‘rsatadi.
+            </p>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1">Sportchi uchun foydasi:</h4>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1">
+<li class="flex items-start gap-2"><span>•</span><span>Mushak tonusini me’yorlashtiradi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Ichki organlar faoliyatini yaxshilaydi.</span></li>
+<li class="flex items-start gap-2"><span>•</span><span>Organizmning umumiy tiklanish jarayonini tezlashtiradi.</span></li>
+</ul>
+</div>
+</div>
+<div class="mt-6 rounded-xl overflow-hidden border border-slate-200">
+<img alt="Segmentar massaj" class="w-full h-44 object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 6-BO'LIM: REABILITATSIYA BOSQICHLARI -->
+<section class="acrylic-card p-6 md:p-10 border-amber-300" id="bosqichlar">
+<div class="bolt bolt-tl"></div>
+<div class="bolt bolt-tr"></div>
+<div class="bolt bolt-bl"></div>
+<div class="bolt bolt-br"></div>
+<div class="text-center mb-8">
+<h2 class="text-2xl md:text-3xl font-black text-amber-600 uppercase tracking-wide">
+          5. Reabilitatsiya Bosqichlari.
+        </h2>
+<p class="text-slate-600 text-sm mt-1">Jarohatdan to‘liq sport faoliyatiga qaytishgacha bo‘lgan tizimli reja</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<!-- 1-bosqich -->
+<div class="bg-amber-50/50 rounded-2xl p-5 border border-amber-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">1</span>
+<h3 class="text-xs md:text-sm font-extrabold text-amber-900 uppercase">Og‘riq va shishni kamaytirish:</h3>
+</div>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1.5 pl-2">
+<li>• Sovuq kompress.</li>
+<li>• Immobilizatsiya.</li>
+<li>• Yengil izometrik mashqlar.</li>
+<li>• Harakat amplitudasini tiklash.</li>
+<li>• Sust va faol harakatlar.</li>
+<li>• Tizzani bukib-yozish mashqlari.</li>
+</ul>
+</div>
+<span class="text-[11px] font-semibold text-amber-700 bg-amber-100/70 py-1.5 px-3 rounded-lg mt-4 inline-block text-center">
+            Boshlang'ich o'tkir davr
+          </span>
+</div>
+<!-- 2-bosqich -->
+<div class="bg-amber-50/50 rounded-2xl p-5 border border-amber-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">2</span>
+<h3 class="text-xs md:text-sm font-extrabold text-amber-900 uppercase">Mushak kuchini oshirish:</h3>
+</div>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1.5 pl-2">
+<li>• Kvadritseps mustahkamlash.</li>
+<li>• Hamstring mashqlari.</li>
+<li>• Rezina lenta bilan mashqlar.</li>
+</ul>
+</div>
+<span class="text-[11px] font-semibold text-amber-700 bg-amber-100/70 py-1.5 px-3 rounded-lg mt-4 inline-block text-center">
+            Kuch va tonusni tiklash
+          </span>
+</div>
+<!-- 3-bosqich -->
+<div class="bg-amber-50/50 rounded-2xl p-5 border border-amber-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-3">
+<span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">3</span>
+<h3 class="text-xs md:text-sm font-extrabold text-amber-900 uppercase">Funksional bosqich:</h3>
+</div>
+<ul class="text-xs md:text-sm text-slate-700 space-y-1.5 pl-2">
+<li>• Balans mashqlari.</li>
+<li>• Yugurishga tayyorgarlik.</li>
+<li>• Sakrash texnikasi.</li>
+</ul>
+</div>
+<span class="text-[11px] font-semibold text-amber-700 bg-amber-100/70 py-1.5 px-3 rounded-lg mt-4 inline-block text-center">
+            Musobaqa rejimiga qaytish
+          </span>
+</div>
+</div>
+<!-- Izoh qismi -->
+<div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="text-xs md:text-sm text-slate-600">
+<strong class="text-slate-800">Izoh:</strong> Reabilitatsiya jarayoni shifokor nazorati ostida sportchining individual tiklanish xususiyatlariga ko‘ra bosqichma-bosqich o‘tkaziladi.
+        </p>
+<div class="w-full sm:w-48 h-20 rounded-lg overflow-hidden border border-slate-200 shrink-0">
+<img alt="Reabilitatsiya mashqi" class="w-full h-full object-cover" src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg"/>
+</div>
+</div>
+</section>
+<!-- 7-BO'LIM: ALOQA VA QABUL BO'LIMI -->
+<section class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-950 text-white rounded-3xl p-8 md:p-12 shadow-xl" id="aloqa">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+<div>
+<span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-950/60 px-3 py-1 rounded-full border border-emerald-500/30">
+            Markaz Maslahatxonasi
+          </span>
+<h2 class="text-2xl md:text-4xl font-extrabold mt-3 leading-tight">
+            Sportchi va havaskorlar uchun professional reabilitatsiya
+          </h2>
+<p class="text-slate-300 text-sm md:text-base mt-4 leading-relaxed">
+            Klinikamizda sport massaji, davolash jismoniy tarbiyasi (DJT), fizioterapiya va apparatli limfodrenaj vositalari orqali xalqaro standartlar asosida xizmat ko‘rsatiladi.
+          </p>
+<div class="flex flex-wrap gap-4 mt-6 text-xs text-slate-300">
+<div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Malakali sport shifokorlari</div>
+<div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Zamonaviy uskunalar</div>
+<div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400"></i> Individual reja</div>
+</div>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/15">
+<h3 class="text-lg font-bold text-white mb-4">Bog‘lanish va qabul vaqti</h3>
+<div class="space-y-3 text-sm text-slate-200">
+<div class="flex items-center gap-3">
+<i class="fa-regular fa-clock text-emerald-400"></i>
+<span><strong>Ish vaqti:</strong> Dushanba – Shanba, 08:30 – 18:00</span>
+</div>
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-location-dot text-emerald-400"></i>
+<span><strong>Yo‘nalish:</strong> Sport tibbiyoti, travmatologiya, fizioterapiya va kinezoterapiya</span>
+</div>
+<div class="flex items-center gap-3">
+<i class="fa-solid fa-phone text-emerald-400"></i>
+<span><strong>Ma’lumot uchun:</strong> +998 (71) 200-00-00 / sport-rehab@tibbiyot.uz</span>
+</div>
+</div>
+<button class="w-full mt-6 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition shadow-lg">
+            Mutaxassis bilan bog‘lanish
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- ================= FUTTER ================= -->
+<footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-14">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<div>
+<p class="font-bold text-slate-200">SPORT TIBBIYOTI VA REABILITATSIYASI MARKAZI</p>
+<p class="text-[11px] text-slate-500 mt-0.5">Barcha ma’lumotlar klinik devoriy ko‘rgazmali qo‘llanmalar asosida xizmat ko‘rsatadi.</p>
+</div>
+<div class="flex gap-6">
+<a class="hover:text-slate-200 transition" href="#sport-massaji">Sport Massaji</a>
+<a class="hover:text-slate-200 transition" href="#djt">DJT</a>
+<a class="hover:text-slate-200 transition" href="#massaj-turlari">Massaj Turlari</a>
+<a class="hover:text-slate-200 transition" href="#bosqichlar">Bosqichlar</a>
+</div>
+<div>
+<p>© 2026 Barcha huquqlar himoyalangan.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
